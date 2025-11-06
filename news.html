@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartBean Pro新闻动态 - 了解咖啡豆色选机行业最新资讯、产品更新和公司动态。">
+    <meta name="keywords" content="咖啡豆色选机,新闻动态,行业资讯,产品更新,咖啡设备,SmartBean Pro">
+    <meta name="author" content="SmartBean Pro">
+    <meta property="og:title" content="SmartBean Pro新闻动态 - 行业资讯与产品更新">
+    <meta property="og:description" content="了解咖啡豆色选机行业最新资讯、产品更新和公司动态。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.smartbeanpro.com/news.html">
+    <meta property="og:image" content="https://www.smartbeanpro.com/img/news-cover.jpg">
+    <title>新闻动态 - SmartBean Pro咖啡豆色选机</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Configuration -->
+    <script src="js/tailwind-config.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="font-sans bg-light text-dark antialiased">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-2" title="返回首页">
+                    <img src="img/1/SKA_logo.webp" alt="SKA Coffee Color Sorting Equipment" class="h-10 w-auto">
+                    <span class="text-2xl font-bold text-primary">SKA</span>
+                </a>
+                
+                <!-- 桌面端导航 -->
+                <nav class="hidden md:flex items-center space-x-10">
+                    <a href="index.html" class="text-primary font-medium hover:text-accent transition-colors" title="返回首页">首页</a>
+                    <!-- 产品中心下拉菜单 -->
+                    <div class="relative group">
+                        <button class="text-primary font-medium hover:text-accent transition-colors flex items-center" title="查看产品中心">
+                            产品中心
+                            <i class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <div class="py-2">
+                                <a href="products.html" class="block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors" title="咖啡豆色选机">咖啡豆色选机</a>
+                                <a href="products.html" class="block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors" title="咖啡分级设备">咖啡分级设备</a>
+                                <a href="products.html" class="block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors" title="咖啡加工生产线">咖啡加工生产线</a>
+                                <a href="products.html" class="block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors" title="咖啡质量检测设备">咖啡质量检测设备</a>
+                                <a href="products.html" class="block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors" title="定制解决方案">定制解决方案</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="cases.html" class="text-primary font-medium hover:text-accent transition-colors" title="查看成功案例">成功案例</a>
+                    <a href="news.html" class="text-primary font-medium hover:text-accent transition-colors" title="查看新闻动态">新闻动态</a>
+                    <a href="about.html" class="text-primary font-medium hover:text-accent transition-colors" title="了解我们">关于我们</a>
+                    <a href="contact.html" class="text-white bg-accent hover:bg-accent/90 px-5 py-2 rounded-lg transition-colors font-medium" title="联系我们">联系我们</a>
+                </nav>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="mobile-menu-button" class="md:hidden text-primary focus:outline-none" title="打开/关闭移动菜单" aria-label="打开/关闭移动菜单">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="index.html" class="block py-2 text-primary hover:text-accent transition-colors" title="返回首页">首页</a>
+                <!-- 产品中心下拉菜单 -->
+                <div class="relative">
+                    <button id="mobile-products-toggle" class="w-full text-left py-2 text-primary hover:text-accent transition-colors flex items-center justify-between" title="查看产品中心">
+                        产品中心
+                        <i id="mobile-products-icon" class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div id="mobile-products-menu" class="hidden pl-6 py-2 space-y-2">
+                        <a href="products.html" class="block py-2 text-gray-700 hover:text-primary transition-colors" title="咖啡豆色选机">咖啡豆色选机</a>
+                        <a href="products.html" class="block py-2 text-gray-700 hover:text-primary transition-colors" title="咖啡分级设备">咖啡分级设备</a>
+                        <a href="products.html" class="block py-2 text-gray-700 hover:text-primary transition-colors" title="咖啡加工生产线">咖啡加工生产线</a>
+                        <a href="products.html" class="block py-2 text-gray-700 hover:text-primary transition-colors" title="咖啡质量检测设备">咖啡质量检测设备</a>
+                        <a href="products.html" class="block py-2 text-gray-700 hover:text-primary transition-colors" title="定制解决方案">定制解决方案</a>
+                    </div>
+                </div>
+                <a href="cases.html" class="block py-2 text-primary hover:text-accent transition-colors" title="查看成功案例">成功案例</a>
+                <a href="news.html" class="block py-2 text-primary hover:text-accent transition-colors" title="查看新闻动态">新闻动态</a>
+                <a href="about.html" class="block py-2 text-primary hover:text-accent transition-colors" title="了解我们">关于我们</a>
+                <a href="contact.html" class="block py-2 text-center text-white bg-accent hover:bg-accent/90 rounded-lg transition-colors" title="联系我们">联系我们</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 页面标题区域 -->
+    <section class="relative pt-32 pb-20 bg-gradient-to-r from-primary to-secondary overflow-hidden">
+        <div class="absolute inset-0" style="background-image: url('img/4.webp'); background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0.15;"></div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <nav class="text-white/70 mb-4" aria-label="Breadcrumb">
+                    <ol class="flex space-x-2">
+                        <li><a href="index.html" class="hover:text-white transition-colors" title="返回首页">首页</a></li>
+                        <li><span class="mx-2">/</span></li>
+                        <li><span class="text-white font-medium">新闻动态</span></li>
+                    </ol>
+                </nav>
+                <h1 class="text-[clamp(1.8rem,3.5vw,2.8rem)] font-display font-bold text-white leading-tight text-shadow-lg mb-6">
+                    新闻动态
+                </h1>
+                <p class="text-white/90 text-lg max-w-2xl">
+                    了解SmartBean Pro最新产品信息、行业动态和技术创新，随时掌握咖啡豆色选行业前沿资讯。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要内容区域 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-10">
+                <!-- 左侧：新闻筛选 -->
+                <div class="lg:w-1/4">
+                    <div class="sticky top-28 bg-light p-6 rounded-xl shadow-sm">
+                        <h3 class="text-xl font-bold text-primary mb-6">新闻筛选</h3>
+                        
+                        <!-- 按类别筛选 -->
+                        <div class="mb-8">
+                            <h4 class="font-semibold text-primary mb-4">按类别</h4>
+                            <ul class="space-y-3">
+                                <li>
+                    <a href="#" class="filter-btn flex items-center justify-between text-dark hover:text-accent transition-colors" data-filter="all" title="查看所有新闻">
+                        <span>全部新闻</span>
+                        <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs">24</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="filter-btn flex items-center justify-between text-dark hover:text-accent transition-colors" data-filter="product" title="查看产品更新">
+                        <span>产品更新</span>
+                        <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs">8</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="filter-btn flex items-center justify-between text-dark hover:text-accent transition-colors" data-filter="industry" title="查看行业资讯">
+                        <span>行业资讯</span>
+                        <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs">10</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="filter-btn flex items-center justify-between text-dark hover:text-accent transition-colors" data-filter="company" title="查看公司动态">
+                        <span>公司动态</span>
+                        <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs">6</span>
+                    </a>
+                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 按时间筛选 -->
+                        <div class="mb-8">
+                            <h4 class="font-semibold text-primary mb-4">按时间</h4>
+                            <ul class="space-y-3">
+                                <li>
+                                    <a href="#" class="text-dark hover:text-accent transition-colors" title="查看2023年新闻">2023年</a>
+                                </li>
+                                <li>
+                                    <a href="#" class="text-dark hover:text-accent transition-colors" title="查看2022年新闻">2022年</a>
+                                </li>
+                                <li>
+                                    <a href="#" class="text-dark hover:text-accent transition-colors" title="查看2021年新闻">2021年</a>
+                                </li>
+                                <li>
+                                    <a href="#" class="text-dark hover:text-accent transition-colors" title="查看更早新闻">更早</a>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 搜索框 -->
+                        <div>
+                            <h4 class="font-semibold text-primary mb-4">搜索新闻</h4>
+                            <form class="relative">
+                                <input type="text" placeholder="输入关键词搜索" class="w-full pl-4 pr-10 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-colors">
+                                <button type="submit" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-accent transition-colors" aria-label="搜索新闻" title="搜索新闻内容">
+                        <i class="fa fa-search"></i>
+                    </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧：新闻列表 -->
+                <div class="lg:w-3/4">
+                    <!-- 热门新闻 -->
+                    <div class="mb-12">
+                        <div class="relative overflow-hidden rounded-2xl shadow-lg card-hover">
+                            <img src="https://picsum.photos/id/312/1200/600" alt="SmartBean Pro新一代AI咖啡豆色选机发布会" class="w-full h-80 object-cover transition-transform duration-500 hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                            <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">产品更新</span>
+                                    <span class="flex items-center">
+                                        <i class="fa fa-calendar-o mr-2"></i>2023年10月15日
+                                    </span>
+                                </div>
+                                <h2 class="text-2xl md:text-3xl font-bold mb-4">SmartBean Pro新一代AI咖啡豆色选机发布会在上海成功举办</h2>
+                                <p class="text-white/80 mb-6 line-clamp-3">
+                                    10月15日，SmartBean Pro新一代AI咖啡豆色选机发布会在上海国际会议中心成功举办。本次发布的新品融合了最先进的人工智能技术和光学识别系统，分选精度达到99.9%，处理能力提升30%，为咖啡行业带来革命性的品质提升解决方案。
+                                </p>
+                                <a href="#" class="inline-flex items-center text-accent font-semibold hover:underline" title="阅读SmartBean Pro新一代AI咖啡豆色选机发布会详情">
+                                    阅读全文 <i class="fa fa-long-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 新闻列表 -->
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- 新闻卡片 1 -->
+                        <article class="bg-light rounded-xl shadow-sm overflow-hidden card-hover">
+                            <div class="relative overflow-hidden h-48">
+                                <img src="https://picsum.photos/id/425/600/400" alt="咖啡行业品质标准研讨会" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center space-x-4 mb-3">
+                                    <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-medium">行业资讯</span>
+                                    <span class="text-gray-500 text-sm">2023年9月28日</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-primary mb-3">咖啡行业品质标准研讨会在上海召开</h3>
+                                <p class="text-gray-600 mb-4 line-clamp-3">
+                                    近日，2023咖啡行业品质标准研讨会在上海召开，SmartBean Pro作为行业代表参与了咖啡豆品质标准的讨论与制定，推动行业向更高标准迈进。
+                                </p>
+                                <a href="#" class="inline-flex items-center text-accent font-medium hover:underline" title="阅读咖啡行业品质标准研讨会详情">
+                                    阅读全文 <i class="fa fa-long-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        </article>
+                        
+                        <!-- 新闻卡片 2 -->
+                        <article class="bg-light rounded-xl shadow-sm overflow-hidden card-hover">
+                            <div class="relative overflow-hidden h-48">
+                                <img src="https://picsum.photos/id/225/600/400" alt="SmartBean Pro获得国际认证" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center space-x-4 mb-3">
+                                    <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-medium">公司动态</span>
+                                    <span class="text-gray-500 text-sm">2023年9月12日</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-primary mb-3">SmartBean Pro获得ISO9001和CE双重国际认证</h3>
+                                <p class="text-gray-600 mb-4 line-clamp-3">
+                                    SmartBean Pro色选机系列产品成功通过ISO9001质量管理体系认证和CE安全认证，标志着公司产品质量和安全标准已达到国际领先水平。
+                                </p>
+                                <a href="#" class="inline-flex items-center text-accent font-medium hover:underline" title="阅读SmartBean Pro获得ISO9001和CE双重国际认证详情">
+                                    阅读全文 <i class="fa fa-long-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        </article>
+                        
+                        <!-- 新闻卡片 3 -->
+                        <article class="bg-light rounded-xl shadow-sm overflow-hidden card-hover">
+                            <div class="relative overflow-hidden h-48">
+                                <img src="https://picsum.photos/id/461/600/400" alt="技术创新：深度学习算法" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center space-x-4 mb-3">
+                                    <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-medium">产品更新</span>
+                                    <span class="text-gray-500 text-sm">2023年8月25日</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-primary mb-3">SmartBean Pro发布新一代深度学习分选算法</h3>
+                                <p class="text-gray-600 mb-4 line-clamp-3">
+                                    基于大量咖啡样本训练的新一代深度学习算法正式发布，能够识别更细微的品质差异，尤其在区分相似颜色的瑕疵豆方面表现卓越。
+                                </p>
+                                <a href="#" class="inline-flex items-center text-accent font-medium hover:underline" title="阅读SmartBean Pro发布新一代深度学习分选算法详情">
+                                    阅读全文 <i class="fa fa-long-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        </article>
+                        
+                        <!-- 新闻卡片 4 -->
+                        <article class="bg-light rounded-xl shadow-sm overflow-hidden card-hover">
+                            <div class="relative overflow-hidden h-48">
+                                <img src="https://picsum.photos/id/366/600/400" alt="全球咖啡博览会" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center space-x-4 mb-3">
+                                    <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-medium">行业资讯</span>
+                                    <span class="text-gray-500 text-sm">2023年8月10日</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-primary mb-3">SmartBean Pro亮相2023全球咖啡博览会</h3>
+                                <p class="text-gray-600 mb-4 line-clamp-3">
+                                    2023全球咖啡博览会在米兰举行，SmartBean Pro展示了最新的咖啡豆色选技术和解决方案，吸引了众多国际客户的关注和咨询。
+                                </p>
+                                <a href="#" class="inline-flex items-center text-accent font-medium hover:underline" title="阅读SmartBean Pro亮相2023全球咖啡博览会详情">
+                                    阅读全文 <i class="fa fa-long-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        </article>
+                        
+                        <!-- 新闻卡片 5 -->
+                        <article class="bg-light rounded-xl shadow-sm overflow-hidden card-hover">
+                            <div class="relative overflow-hidden h-48">
+                                <img src="https://picsum.photos/id/574/600/400" alt="客户成功案例" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center space-x-4 mb-3">
+                                    <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-medium">公司动态</span>
+                                    <span class="text-gray-500 text-sm">2023年7月22日</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-primary mb-3">SmartBean Pro助力哥伦比亚咖啡农场提升品质</h3>
+                                <p class="text-gray-600 mb-4 line-clamp-3">
+                                    通过引入SmartBean Pro色选机，哥伦比亚某知名咖啡农场的咖啡豆品质提升30%，出口价格提高25%，成为行业成功案例。
+                                </p>
+                                <a href="#" class="inline-flex items-center text-accent font-medium hover:underline" title="阅读SmartBean Pro助力哥伦比亚咖啡农场提升品质详情">
+                                    阅读全文 <i class="fa fa-long-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        </article>
+                        
+                        <!-- 新闻卡片 6 -->
+                        <article class="bg-light rounded-xl shadow-sm overflow-hidden card-hover">
+                            <div class="relative overflow-hidden h-48">
+                                <img src="https://picsum.photos/id/26/600/400" alt="咖啡行业报告" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center space-x-4 mb-3">
+                                    <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-medium">行业资讯</span>
+                                    <span class="text-gray-500 text-sm">2023年7月5日</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-primary mb-3">2023年全球咖啡豆市场分析报告发布</h3>
+                                <p class="text-gray-600 mb-4 line-clamp-3">
+                                    最新发布的市场分析报告显示，全球精品咖啡豆需求持续增长，智能色选设备市场预计在未来五年内将以年均12%的速度增长。
+                                </p>
+                                <a href="#" class="inline-flex items-center text-accent font-medium hover:underline" title="阅读2023年全球咖啡豆市场分析报告发布详情">
+                                    阅读全文 <i class="fa fa-long-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                    
+                    <!-- 分页 -->
+                    <div class="mt-12 flex justify-center">
+                        <nav class="inline-flex rounded-md shadow">
+                            <a href="#" class="px-4 py-2 bg-white border border-gray-300 text-sm font-medium text-gray-500 hover:bg-gray-50 rounded-l-md" title="上一页">
+                                <i class="fa fa-chevron-left"></i>
+                            </a>
+                            <a href="#" class="px-4 py-2 bg-primary text-sm font-medium text-white border border-primary" title="当前页">1</a>
+                            <a href="#" class="px-4 py-2 bg-white border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50" title="第2页">2</a>
+                            <a href="#" class="px-4 py-2 bg-white border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50" title="第3页">3</a>
+                            <span class="px-4 py-2 bg-white border border-gray-300 text-sm font-medium text-gray-700">...</span>
+                            <a href="#" class="px-4 py-2 bg-white border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50" title="第5页">5</a>
+                            <a href="#" class="px-4 py-2 bg-white border border-gray-300 text-sm font-medium text-gray-500 hover:bg-gray-50 rounded-r-md" title="下一页">
+                                <i class="fa fa-chevron-right"></i>
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 订阅新闻区域 -->
+    <section class="py-16 bg-primary/5">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-display font-bold text-primary mb-4">
+                    订阅获取最新资讯
+                </h2>
+                <p class="text-gray-600 mb-8">
+                    订阅我们的电子邮件，第一时间获取SmartBean Pro最新产品信息、技术创新和行业动态。
+                </p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+                    <input type="email" placeholder="您的电子邮箱" class="flex-1 px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-colors">
+                    <button type="submit" class="btn-primary whitespace-nowrap" aria-label="订阅新闻资讯" title="订阅我们的最新新闻资讯">
+                        立即订阅
+                    </button>
+                </form>
+                <p class="text-gray-500 text-sm mt-4">
+                    我们尊重您的隐私，不会向第三方分享您的信息。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-primary text-white pt-16 pb-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i class="fa fa-coffee mr-2"></i>
+                        SmartBean Pro
+                    </h3>
+                    <p class="text-gray-300 mb-6">
+                        全球领先的咖啡豆色选解决方案提供商，为咖啡行业提供高品质、高效率的智能色选设备。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors" title="访问我们的Facebook页面">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors" title="访问我们的Twitter页面">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors" title="访问我们的LinkedIn页面">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors" title="访问我们的Instagram页面">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors" title="访问我们的YouTube频道">
+                            <i class="fa fa-youtube-play"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html#about" class="text-gray-300 hover:text-white transition-colors" title="了解产品信息">关于产品</a></li>
+                        <li><a href="index.html#features" class="text-gray-300 hover:text-white transition-colors" title="查看产品特点">产品特点</a></li>
+                        <li><a href="index.html#specs" class="text-gray-300 hover:text-white transition-colors" title="查看技术参数">技术参数</a></li>
+                        <li><a href="index.html#video" class="text-gray-300 hover:text-white transition-colors" title="观看视频展示">视频展示</a></li>
+                        <li><a href="index.html#company" class="text-gray-300 hover:text-white transition-colors" title="了解我们">关于我们</a></li>
+                        <li><a href="news.html" class="text-gray-300 hover:text-white transition-colors" title="查看新闻动态">新闻动态</a></li>
+                        <li><a href="index.html#contact" class="text-gray-300 hover:text-white transition-colors" title="联系我们">联系咨询</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">联系我们</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3"></i>
+                            <span class="text-gray-300">上海市浦东新区张江高科技园区博云路2号</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-phone mt-1 mr-3"></i>
+                            <span class="text-gray-300">+86 21 5888 xxxx</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope mt-1 mr-3"></i>
+                            <span class="text-gray-300">info@smartbeanpro.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-clock-o mt-1 mr-3"></i>
+                            <span class="text-gray-300">周一至周五: 9:00 - 18:00</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">订阅我们</h4>
+                    <p class="text-gray-300 mb-4">
+                        订阅我们的电子邮件，获取最新产品信息和行业动态。
+                    </p>
+                    <form class="space-y-3">
+                        <input type="email" placeholder="您的电子邮箱" class="w-full px-4 py-3 rounded-lg bg-primary-800 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-colors text-white placeholder-gray-400">
+                        <button type="submit" class="w-full bg-accent hover:bg-accent/90 text-white font-semibold py-3 px-6 rounded-lg transition-all hover:shadow-lg" aria-label="订阅电子邮件" title="订阅我们的电子邮件通讯">
+                            订阅
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2023 SmartBean Pro. 保留所有权利。
+                </p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors" title="查看隐私政策">隐私政策</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors" title="查看服务条款">服务条款</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors" title="查看Cookie政策">Cookie政策</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all transform translate-y-20 opacity-0 hover:scale-110" aria-label="返回页面顶部">
+        <i class="fa fa-chevron-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('back-to-top');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+                backToTop.classList.remove('translate-y-20', 'opacity-0');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+                backToTop.classList.add('translate-y-20', 'opacity-0');
+            }
+        });
+        
+        // 移动端菜单切换
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 返回顶部功能
+        document.getElementById('back-to-top').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                if (this.getAttribute('href') === '#') return;
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动端菜单
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

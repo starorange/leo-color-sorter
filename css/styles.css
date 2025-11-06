@@ -1,0 +1,642 @@
+/* ===================================
+   全局样式文件 - 咖啡色选机械网站
+   =================================== */
+
+/* Base Styles */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ===================================
+   动画关键帧
+   =================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes textEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes textEnterStagger {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scrollHint {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.9; }
+}
+
+/* ===================================
+   通用动画类
+   =================================== */
+.animate-fadeInUp {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.animate-pulse-slow {
+    animation: pulse 3s ease-in-out infinite;
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-text-in {
+    animation: textEnter 1s ease-out forwards;
+}
+
+.animate-on-scroll {
+    opacity: 1;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* ===================================
+   导航栏样式
+   =================================== */
+.navbar-scrolled {
+    background-color: white;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-scrolled .nav-item {
+    color: #1E3A8A;
+}
+
+.navbar-scrolled .nav-item:hover {
+    color: #F97316;
+}
+
+/* ===================================
+   按钮样式
+   =================================== */
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: all 0.6s ease;
+    z-index: -1;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+/* ===================================
+   卡片样式
+   =================================== */
+.product-card {
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+}
+
+.feature-card {
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    background-color: #F8FAFC;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.case-card {
+    transition: all 0.3s ease;
+}
+
+.case-card:hover {
+    transform: translateY(-10px);
+}
+
+.testimonial-card {
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* ===================================
+   轮播图样式
+   =================================== */
+.product-carousel {
+    position: relative;
+}
+
+.product-swiper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.swiper-slide {
+    width: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.swiper-wrapper {
+    display: flex;
+}
+
+.swiper-thumbnail.active {
+    border-color: #1E3A8A;
+}
+
+.swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    margin: 0 6px;
+    opacity: 0.8;
+}
+
+.swiper-pagination-bullet-active {
+    width: 28px;
+    border-radius: 6px;
+    opacity: 1;
+    background-color: #1E3A8A;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    color: #1E3A8A;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* ===================================
+   产品筛选
+   =================================== */
+.filter-btn.active {
+    background-color: #1E3A8A;
+    color: white;
+}
+
+/* ===================================
+   表格样式
+   =================================== */
+.specs-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.specs-table tr:last-child td {
+    border-bottom: 0;
+}
+
+/* ===================================
+   FAQ样式
+   =================================== */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.faq-answer:not(.hidden) {
+    max-height: 1000px;
+}
+
+/* ===================================
+   滚动条隐藏
+   =================================== */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollbar-hide {
+    -ms-overflow-style: none; /* IE 10+ */
+    scrollbar-width: none; /* Firefox */
+}
+
+/* ===================================
+   标签页样式
+   =================================== */
+.tab-button.active {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+}
+
+.tab-content {
+    -webkit-transition: opacity 0.3s ease, -webkit-transform 0.3s ease;
+    -moz-transition: opacity 0.3s ease, -moz-transform 0.3s ease;
+    -ms-transition: opacity 0.3s ease, -ms-transform 0.3s ease;
+    -o-transition: opacity 0.3s ease, -o-transform 0.3s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tab-content.hidden {
+    opacity: 0;
+    -webkit-transform: translateY(20px);
+    -moz-transform: translateY(20px);
+    -ms-transform: translateY(20px);
+    -o-transform: translateY(20px);
+    transform: translateY(20px);
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+
+.tab-content.active {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    -moz-transform: translateY(0);
+    -ms-transform: translateY(0);
+    -o-transform: translateY(0);
+    transform: translateY(0);
+    position: relative;
+}
+
+/* ===================================
+   产品滚动容器
+   =================================== */
+.product-scroll-container {
+    position: relative;
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-scroll-snap-type: x mandatory; /* Safari */
+    scroll-behavior: smooth;
+    -webkit-scroll-behavior: smooth; /* Safari */
+    overscroll-behavior: contain;
+    -webkit-overscroll-behavior: contain; /* Safari */
+    overscroll-behavior: touch;
+    -webkit-overscroll-behavior: touch; /* Safari */
+    -webkit-overflow-scrolling: touch;   /* 兼容旧版 iOS Safari 的弹性滚动 */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.product-scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+.product-scroll-container .bg-white {
+    width: 85vw !important;
+    scroll-snap-align: start;
+    -webkit-scroll-snap-align: start; /* Safari */
+    flex-shrink: 0;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Desktop product card width fix */
+@media (min-width: 1024px) {
+    .product-scroll-container .bg-white {
+        width: calc(50% - 12px) !important;
+        max-width: 400px !important;
+    }
+    
+    /* Ensure exactly 2 cards are visible in desktop view */
+    .product-scroll-container {
+        display: flex;
+        gap: 24px;
+        overflow-x: auto;
+    }
+    
+    .product-scroll-container .flex {
+        display: flex;
+        gap: 24px;
+        width: auto;
+    }
+}
+
+/* Mobile product card width fix */
+@media (max-width: 767px) {
+    .product-scroll-container {
+        padding: 0 1rem;
+        margin: 0 -1rem;
+    }
+    
+    .product-scroll-container .bg-white {
+        width: calc(100vw - 2rem) !important;
+        max-width: calc(100vw - 2rem) !important;
+    }
+    
+    .product-scroll-container .flex {
+        gap: 1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .product-scroll-container .w-80 {
+        width: calc(100vw - 2rem) !important;
+        max-width: calc(100vw - 2rem) !important;
+    }
+}
+
+/* Tablet product card width fix */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .product-scroll-container {
+        padding: 0 1rem;
+        margin: 0 -1rem;
+    }
+    
+    .product-scroll-container .bg-white {
+        width: calc(50vw - 2rem) !important;
+        max-width: 400px !important;
+    }
+    
+    .product-scroll-container .flex {
+        gap: 1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .product-scroll-container .w-80 {
+        width: calc(50vw - 2rem) !important;
+        max-width: 400px !important;
+    }
+}
+
+.product-scroll-container::after {
+    content: '← Swipe left and right to view more →';
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    -moz-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    color: #3b82f6;
+    white-space: nowrap;
+    pointer-events: none;
+    -webkit-animation: scrollHint 2s infinite;
+    -moz-animation: scrollHint 2s infinite;
+    -o-animation: scrollHint 2s infinite;
+    animation: scrollHint 2s infinite;
+}
+
+/* ===================================
+   文字阴影
+   =================================== */
+.text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ===================================
+   背景渐变
+   =================================== */
+.bg-gradient-blue {
+    background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+}
+
+/* ===================================
+   英雄区域样式
+   =================================== */
+.hero-content {
+    transition: opacity 0.3s ease;
+}
+
+.hero-content.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hero-content.active > div {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: textEnterStagger 0.8s ease-out forwards;
+}
+
+.hero-content.active > div:nth-child(1) { animation-delay: 0.1s; }
+.hero-content.active > div:nth-child(2) { animation-delay: 0.3s; }
+.hero-content.active > div:nth-child(3) { animation-delay: 0.5s; }
+.hero-content.active > div:nth-child(4) { animation-delay: 0.7s; }
+
+/* ===================================
+   滚动动画
+   =================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===================================
+   地图样式
+   =================================== */
+.map-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.3s ease;
+}
+
+.map-container:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.map-container iframe {
+    transition: transform 0.3s ease;
+}
+
+.map-container:hover iframe {
+    transform: scale(1.02);
+}
+
+/* 响应式地图高度 */
+@media (max-width: 768px) {
+    .map-container {
+        height: 300px !important;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .map-container {
+        height: 350px !important;
+    }
+}
+
+/* ===================================
+   响应式调整
+   =================================== */
+@media (max-width: 1023px) {
+    .tab-button {
+        font-size: 0.875rem;
+        padding: 0.75rem 1rem;
+    }
+    .scroll-button {
+        display: none !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .tab-button {
+        font-size: 0.75rem;
+        padding: 0.5rem 0.75rem;
+    }
+    .tab-button i {
+        font-size: 0.875rem;
+        margin-right: 0.25rem;
+    }
+    
+    .tab-content .grid {
+        grid-template-columns: 1fr !important;
+    }
+    .tab-content .lg\:col-span-8 {
+        order: 1;
+    }
+    .tab-content .lg\:col-span-4 {
+        order: 2;
+    }
+    
+    .product-scroll-container + .scroll-button {
+        display: none !important;
+    }
+    
+    .hero-content {
+        text-align: center;
+    }
+    
+    .swiper-slide {
+        width: 100% !important;
+        max-width: 100vw !important;
+        box-sizing: border-box !important;
+    }
+    
+    .swiper-thumbnail {
+        border-width: 1.5px !important;
+    }
+    
+    /* 修复产品卡片在移动端的显示问题 */
+    .product-scroll-container {
+        margin-left: -1rem;
+        margin-right: -1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        width: calc(100vw + 2rem);
+    }
+    
+    .product-scroll-container .flex {
+        gap: 1rem;
+        scroll-snap-align: start;
+        width: max-content;
+    }
+    
+    .product-scroll-container .w-80 {
+        width: calc(100vw - 2rem) !important;
+        max-width: calc(100vw - 2rem) !important;
+        min-width: calc(100vw - 2rem) !important;
+        flex-shrink: 0 !important;
+        scroll-snap-align: start;
+    }
+    
+    .product-scroll-container .bg-white {
+        width: calc(100vw - 2rem) !important;
+        max-width: calc(100vw - 2rem) !important;
+        min-width: calc(100vw - 2rem) !important;
+        flex-shrink: 0 !important;
+        scroll-snap-align: start;
+    }
+    
+    /* 隐藏滚动提示文字，在移动端不适用 */
+    .product-scroll-container::after {
+        display: none;
+    }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+    .product-scroll-container .bg-white {
+        width: 320px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .scroll-left {
+        left: -1rem !important;
+    }
+    .scroll-right {
+        right: -1rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}

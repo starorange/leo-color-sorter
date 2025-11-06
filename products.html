@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | OptiSort Color Sorters</title>
+    <meta name="description" content="Explore our range of advanced color sorting machines for food, agriculture, and industrial applications. Find the perfect solution for your sorting needs.">
+    <meta name="keywords" content="color sorter, optical sorter, sorting machine, food sorting, agricultural sorting, industrial sorting">
+    <meta name="author" content="OptiSort Technologies">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Configuration -->
+    <script src="js/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="font-sans text-dark bg-white antialiased">
+    <!-- Navigation -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-2" title="返回首页">
+                    <img src="img/1/SKA_logo.webp" alt="SKA Coffee Color Sorting Equipment" class="h-10 w-auto">
+                    <span class="text-2xl font-bold text-primary">SKA</span>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-10">
+                    <a href="index.html" class="text-primary font-medium hover:text-accent transition-colors" title="返回首页">首页</a>
+                    <!-- 产品中心下拉菜单 -->
+                    <div class="relative group">
+                        <button class="text-accent font-medium hover:text-primary transition-colors flex items-center" title="查看产品中心">
+                            产品中心
+                            <i class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <div class="py-2">
+                                <a href="products.html" class="block px-4 py-2 text-primary hover:bg-accent hover:text-white transition-colors" title="咖啡豆色选机">咖啡豆色选机</a>
+                                <a href="products.html" class="block px-4 py-2 text-primary hover:bg-accent hover:text-white transition-colors" title="咖啡分级设备">咖啡分级设备</a>
+                                <a href="products.html" class="block px-4 py-2 text-primary hover:bg-accent hover:text-white transition-colors" title="咖啡加工生产线">咖啡加工生产线</a>
+                                <a href="products.html" class="block px-4 py-2 text-primary hover:bg-accent hover:text-white transition-colors" title="咖啡质量检测设备">咖啡质量检测设备</a>
+                                <a href="products.html" class="block px-4 py-2 text-primary hover:bg-accent hover:text-white transition-colors" title="定制解决方案">定制解决方案</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="cases.html" class="text-primary font-medium hover:text-accent transition-colors" title="查看成功案例">成功案例</a>
+                    <a href="news.html" class="text-primary font-medium hover:text-accent transition-colors" title="查看新闻动态">新闻动态</a>
+                    <a href="about.html" class="text-primary font-medium hover:text-accent transition-colors" title="了解我们">关于我们</a>
+                    <a href="contact.html" class="text-white bg-accent hover:bg-accent/90 px-5 py-2 rounded-lg transition-colors font-medium" title="联系我们">联系我们</a>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-primary focus:outline-none" title="open/close mobile menu">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="index.html" class="block py-2 text-primary hover:text-accent transition-colors" title="返回首页">首页</a>
+                <!-- 产品中心下拉菜单 -->
+                <div class="relative">
+                    <button id="mobile-products-toggle" class="w-full text-left py-2 text-accent hover:text-primary transition-colors flex items-center justify-between" title="查看产品中心">
+                        产品中心
+                        <i class="fas fa-chevron-down text-xs transition-transform" id="mobile-products-icon"></i>
+                    </button>
+                    <div id="mobile-products-menu" class="hidden pl-6 py-2 space-y-2">
+                        <a href="products.html" class="block py-2 text-primary hover:text-accent transition-colors" title="咖啡豆色选机">咖啡豆色选机</a>
+                        <a href="products.html" class="block py-2 text-primary hover:text-accent transition-colors" title="咖啡分级设备">咖啡分级设备</a>
+                        <a href="products.html" class="block py-2 text-primary hover:text-accent transition-colors" title="咖啡加工生产线">咖啡加工生产线</a>
+                        <a href="products.html" class="block py-2 text-primary hover:text-accent transition-colors" title="咖啡质量检测设备">咖啡质量检测设备</a>
+                        <a href="products.html" class="block py-2 text-primary hover:text-accent transition-colors" title="定制解决方案">定制解决方案</a>
+                    </div>
+                </div>
+                <a href="cases.html" class="block py-2 text-primary hover:text-accent transition-colors" title="查看成功案例">成功案例</a>
+                <a href="news.html" class="block py-2 text-primary hover:text-accent transition-colors" title="查看新闻动态">新闻动态</a>
+                <a href="about.html" class="block py-2 text-primary hover:text-accent transition-colors" title="了解我们">关于我们</a>
+                <a href="contact.html" class="block py-2 text-center text-white bg-accent hover:bg-accent/90 rounded-lg transition-colors" title="联系我们">联系我们</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 页面标题区域 -->
+    <section class="relative pt-32 pb-20 bg-gradient-to-r from-primary to-secondary overflow-hidden">
+        <div class="absolute inset-0" style="background-image: url('img/1/1.webp'); background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0.15;"></div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <nav class="text-white/70 mb-4" aria-label="Breadcrumb">
+                    <ol class="flex space-x-2">
+                        <li><a href="index.html" class="hover:text-white transition-colors" title="返回首页">首页</a></li>
+                        <li><span class="mx-2">/</span></li>
+                        <li><span class="text-white font-medium">产品中心</span></li>
+                    </ol>
+                </nav>
+                <h1 class="text-[clamp(1.8rem,3.5vw,2.8rem)] font-display font-bold text-white leading-tight text-shadow-lg mb-6">
+                    产品中心
+                </h1>
+                <p class="text-white/90 text-lg max-w-2xl">
+                    探索我们全面的色选机产品系列，专为满足各行业最高质量、效率和可靠性标准而设计。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Filter Section -->
+    <section class="py-10 bg-neutral">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="filter-btn active px-6 py-3 rounded-full bg-white hover:bg-primary hover:text-white transition-all font-medium" data-filter="all">
+                    All Products
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full bg-white hover:bg-primary hover:text-white transition-all font-medium" data-filter="food">
+                    Food Industry
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full bg-white hover:bg-primary hover:text-white transition-all font-medium" data-filter="agriculture">
+                    Agriculture
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full bg-white hover:bg-primary hover:text-white transition-all font-medium" data-filter="industrial">
+                    Industrial
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full bg-white hover:bg-primary hover:text-white transition-all font-medium" data-filter="recycling">
+                    Recycling
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="products-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden group" data-category="food">
+                    <div class="h-64 overflow-hidden">
+                        <img src="img/1/1.webp" alt="OptiSort Pro Food" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">OptiSort Pro Food</h3>
+                        <p class="text-gray-600 mb-4">
+                            High-precision sorting machine for fruits, vegetables, and processed foods with advanced AI detection.
+                        </p>
+                        <div class="flex justify-end">
+                            <a href="product-details.html?id=opti-sort-pro-food" class="bg-primary/10 hover:bg-primary text-primary hover:text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                            View Details
+                        </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden group" data-category="agriculture">
+                    <div class="h-64 overflow-hidden">
+                        <img src="img/1/2.webp" alt="OptiSort AgriMax" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">OptiSort AgriMax</h3>
+                        <p class="text-gray-600 mb-4">
+                            Heavy-duty sorting solution for grains, seeds, and pulses with exceptional throughput and accuracy.
+                        </p>
+                        <div class="flex justify-end">
+                            <a href="product-details.html?id=opti-sort-mini-food" class="bg-primary/10 hover:bg-primary text-primary hover:text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                            View Details
+                        </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden group" data-category="industrial">
+                    <div class="h-64 overflow-hidden">
+                        <img src="img/1/3.webp" alt="OptiSort InduTech" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">OptiSort InduTech</h3>
+                        <p class="text-gray-600 mb-4">
+                            Industrial-grade sorter for plastics, minerals, and manufactured components with custom settings.
+                        </p>
+                        <div class="flex justify-end">
+                            <a href="product-details.html?id=opti-sort-pro-industrial" class="bg-primary/10 hover:bg-primary text-primary hover:text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                            View Details
+                        </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden group" data-category="recycling">
+                    <div class="h-64 overflow-hidden">
+                        <img src="img/1/4.webp" alt="OptiSort RecyclePro" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">OptiSort RecyclePro</h3>
+                        <p class="text-gray-600 mb-4">
+                            Specialized sorting machine for recycling facilities with multi-material detection capabilities.
+                        </p>
+                        <div class="flex justify-end">
+                            <a href="product-details.html?id=opti-sort-recycler" class="bg-primary/10 hover:bg-primary text-primary hover:text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                            View Details
+                        </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden group" data-category="food">
+                    <div class="h-64 overflow-hidden">
+                        <img src="img/1/5.webp" alt="OptiSort Mini Food" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">OptiSort Mini Food</h3>
+                        <p class="text-gray-600 mb-4">
+                            Compact sorting solution for small to medium food processors with professional features.
+                        </p>
+                        <div class="flex justify-end">
+                            <a href="product-details.html?id=opti-sort-pulse" class="bg-primary/10 hover:bg-primary text-primary hover:text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                            View Details
+                        </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden group" data-category="agriculture">
+                    <div class="h-64 overflow-hidden">
+                        <img src="img/1/6.webp" alt="OptiSort SeedMaster" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">OptiSort SeedMaster</h3>
+                        <p class="text-gray-600 mb-4">
+                            Precision seed sorter with specialized optics for identifying genetic impurities and defects.
+                        </p>
+                        <div class="flex justify-end">
+                            <a href="product-details.html?id=opti-sort-seedmaster" class="bg-primary/10 hover:bg-primary text-primary hover:text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                            View Details
+                        </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button id="load-more" class="bg-white border border-primary text-primary hover:bg-primary hover:text-white font-semibold py-3 px-8 rounded-lg transition-all hover:shadow-lg">
+                    Load More Products
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Product Features Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-block py-1 px-3 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+                    Advanced Features
+                </div>
+                <h2 class="text-[clamp(1.875rem,3vw,2.5rem)] font-display font-bold text-primary mb-4">
+                    Why Choose OptiSort Machines
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Our color sorters are designed with cutting-edge technology to provide the best possible performance and reliability.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-microchip text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-4">AI-Powered Detection</h3>
+                    <p class="text-gray-600">
+                        Our proprietary artificial intelligence system learns and adapts to different product types, continuously improving sorting accuracy.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-bolt text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-4">High-Speed Processing</h3>
+                    <p class="text-gray-600">
+                        Advanced optical sensors can process up to 10,000 objects per second, ensuring maximum throughput for your production line.
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-sitemap text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-4">Easy Integration</h3>
+                    <p class="text-gray-600">
+                        Our machines are designed to seamlessly integrate with existing production lines with minimal installation time.
+                    </p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-desktop text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-4">Intuitive Interface</h3>
+                    <p class="text-gray-600">
+                        User-friendly touchscreen control panel with pre-set programs for common products and easy customization options.
+                    </p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-tools text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-4">Low Maintenance</h3>
+                    <p class="text-gray-600">
+                        Robust design with easily accessible components for quick cleaning and maintenance, minimizing downtime.
+                    </p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-globe text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-4">Remote Support</h3>
+                    <p class="text-gray-600">
+                        Built-in remote support system allows our technicians to diagnose and resolve issues without onsite visits.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FAQ Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-block py-1 px-3 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+                    Common Questions
+                </div>
+                <h2 class="text-[clamp(1.875rem,3vw,2.5rem)] font-display font-bold text-primary mb-4">
+                    Frequently Asked Questions
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Find answers to the most common questions about our color sorting machines.
+                </p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left bg-white hover:bg-gray-50 transition-colors" data-target="faq1">
+                        <span class="text-lg font-medium text-primary">How do I choose the right sorting machine for my business?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq1" class="faq-answer hidden p-6 pt-0 bg-white">
+                        <p class="text-gray-600">
+                            Choosing the right sorting machine depends on several factors including the type of material you're sorting, the required throughput capacity, your budget, and specific quality requirements. Our sales team can help you assess your needs and recommend the best solution. We also offer free product testing to ensure our machine meets your expectations.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left bg-white hover:bg-gray-50 transition-colors" data-target="faq2">
+                        <span class="text-lg font-medium text-primary">What kind of maintenance do your machines require?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq2" class="faq-answer hidden p-6 pt-0 bg-white">
+                        <p class="text-gray-600">
+                            Our machines are designed for minimal maintenance. Regular cleaning of optical components and air filters is recommended, which can be done by your staff with minimal training. We provide comprehensive maintenance guidelines and offer service contracts for regular professional maintenance. All machines come with a 3-year warranty on major components.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left bg-white hover:bg-gray-50 transition-colors" data-target="faq3">
+                        <span class="text-lg font-medium text-primary">Can your machines be customized for specific applications?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq3" class="faq-answer hidden p-6 pt-0 bg-white">
+                        <p class="text-gray-600">
+                            Yes, we offer extensive customization options for our sorting machines. From specialized optical configurations to custom software settings and mechanical adaptations, we can tailor our machines to meet your specific sorting needs. Our engineering team will work closely with you to develop a solution that perfectly matches your requirements.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left bg-white hover:bg-gray-50 transition-colors" data-target="faq4">
+                        <span class="text-lg font-medium text-primary">How long does it take to install and commission a machine?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq4" class="faq-answer hidden p-6 pt-0 bg-white">
+                        <p class="text-gray-600">
+                            Installation typically takes 2-3 days, depending on the complexity of the machine and integration requirements. Our team of technicians will supervise the installation, perform initial setup and calibration, and provide training for your staff. We aim to minimize production downtime during the installation process.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 5 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left bg-white hover:bg-gray-50 transition-colors" data-target="faq5">
+                        <span class="text-lg font-medium text-primary">Do you offer financing options for your machines?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq5" class="faq-answer hidden p-6 pt-0 bg-white">
+                        <p class="text-gray-600">
+                            Yes, we offer flexible financing options to help you acquire the equipment you need without straining your budget. Our financing partners provide competitive rates and terms tailored to your business needs. Contact our sales team to discuss available financing plans and find the one that works best for you.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-blue text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-[clamp(1.875rem,3vw,2.5rem)] font-display font-bold mb-6">
+                    Ready to Upgrade Your Sorting Process?
+                </h2>
+                <p class="text-white/80 text-lg mb-8">
+                    Contact us today to discuss your specific requirements and find the perfect sorting solution for your business.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="contact.html" class="bg-white text-primary hover:bg-white/90 font-semibold py-3 px-8 rounded-lg transition-all hover:shadow-lg hover:-translate-y-1 text-center btn-primary">
+                            Get in Touch
+                        </a>
+                        <a href="product-details.html" class="bg-white/10 hover:bg-white/20 text-white font-semibold py-3 px-8 rounded-lg transition-all hover:shadow-lg hover:-translate-y-1 text-center backdrop-blur-sm">
+                            View Product Details
+                        </a>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white pt-16 pb-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="h-10 w-10 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fas fa-filter text-primary text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-white">OptiSort</span>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        Advanced color sorting solutions for businesses worldwide. Precision, efficiency, and reliability since 2005.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="products.html" class="text-gray-300 hover:text-white transition-colors">Products</a></li>
+                        <li><a href="news.html" class="text-gray-300 hover:text-white transition-colors">News</a></li>
+                        <li><a href="about.html" class="text-gray-300 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-300 hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Product Categories -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-6">Product Categories</h3>
+                    <ul class="space-y-3">
+                        <li><a href="products.html" class="text-gray-300 hover:text-white transition-colors">Food Industry</a></li>
+                        <li><a href="products.html" class="text-gray-300 hover:text-white transition-colors">Agriculture</a></li>
+                        <li><a href="products.html" class="text-gray-300 hover:text-white transition-colors">Industrial</a></li>
+                        <li><a href="products.html" class="text-gray-300 hover:text-white transition-colors">Recycling</a></li>
+                        <li><a href="products.html" class="text-gray-300 hover:text-white transition-colors">Custom Solutions</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-6">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-accent mt-1 mr-3"></i>
+                            <span class="text-gray-300">123 Technology Drive, Boston, MA 02110, USA</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-accent mr-3"></i>
+                            <span class="text-gray-300">+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-accent mr-3"></i>
+                            <span class="text-gray-300">info@optisort.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-accent mr-3"></i>
+                            <span class="text-gray-300">Mon-Fri: 9AM-6PM EST</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                        &copy; 2023 OptiSort Technologies. All rights reserved.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Privacy Policy</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Terms of Service</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 transform translate-y-20 opacity-0 hover:bg-primary/90" title="回到顶部">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Sidebar Buttons -->
+    <div class="fixed right-6 top-1/2 transform -translate-y-1/2 flex flex-col space-y-4 z-40">
+        <!-- WhatsApp Button -->
+        <a href="https://wa.me/+15551234567" target="_blank" rel="noopener" class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center shadow-lg text-white hover:bg-green-600 transition-colors" aria-label="Contact us via WhatsApp">
+            <i class="fab fa-whatsapp text-xl"></i>
+        </a>
+        <!-- Viber Button -->
+        <a href="viber://chat?number=+15551234567" target="_blank" rel="noopener" class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center shadow-lg text-white hover:bg-purple-700 transition-colors" aria-label="Contact us via Viber" title="Contact us via Viber">
+            <i class="fab fa-viber text-xl"></i>
+        </a>
+        <!-- Email Button -->
+        <a href="mailto:info@optisort.com" class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center shadow-lg text-white hover:bg-blue-600 transition-colors" aria-label="Send us an email">
+            <i class="fas fa-envelope text-xl"></i>
+        </a>
+        <!-- Message Button -->
+        <a href="contact.html" class="w-12 h-12 bg-accent rounded-full flex items-center justify-center shadow-lg text-white hover:bg-accent/90 transition-colors" aria-label="Send us a message">
+            <i class="fas fa-comment text-xl"></i>
+        </a>
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Swiper for Product Images
+            const productSwiper = new Swiper('.product-swiper', {
+                slidesPerView: 1,
+                spaceBetween: 0,
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+            });
+            
+            // Swiper Thumbnail Navigation
+            const thumbnails = document.querySelectorAll('.swiper-thumbnail');
+            thumbnails.forEach((thumbnail, index) => {
+                thumbnail.addEventListener('click', function() {
+                    // Remove active border from all thumbnails
+                    thumbnails.forEach(thumb => {
+                        thumb.classList.remove('border-primary');
+                        thumb.classList.add('border-transparent');
+                    });
+                    
+                    // Add active border to clicked thumbnail
+                    this.classList.remove('border-transparent');
+                    this.classList.add('border-primary');
+                    
+                    // Go to corresponding slide
+                    productSwiper.slideTo(index);
+                });
+            });
+            
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                    
+                    // Toggle icon
+                    const icon = mobileMenuButton.querySelector('i');
+                    if (mobileMenu.classList.contains('hidden')) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    } else {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    }
+                });
+                
+                // Close menu when clicking on a link
+                const mobileLinks = mobileMenu.querySelectorAll('a');
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuButton.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    });
+                });
+            }
+            
+            // Mobile Products Dropdown
+            const mobileProductsToggle = document.getElementById('mobile-products-toggle');
+            const mobileProductsMenu = document.getElementById('mobile-products-menu');
+            const mobileProductsIcon = document.getElementById('mobile-products-icon');
+            
+            if (mobileProductsToggle && mobileProductsMenu && mobileProductsIcon) {
+                mobileProductsToggle.addEventListener('click', function() {
+                    mobileProductsMenu.classList.toggle('hidden');
+                    mobileProductsIcon.classList.toggle('rotate-180');
+                });
+            }
+            
+            // Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+                
+                // Show/hide back to top button
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.remove('translate-y-20', 'opacity-0');
+                    backToTopButton.classList.add('translate-y-0', 'opacity-100');
+                } else {
+                    backToTopButton.classList.add('translate-y-20', 'opacity-0');
+                    backToTopButton.classList.remove('translate-y-0', 'opacity-100');
+                }
+                
+                // Animate elements on scroll
+                animateOnScroll();
+            });
+            
+            // Back to top functionality
+            if (backToTopButton) {
+                backToTopButton.addEventListener('click', function() {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+            
+            // Product Filter Functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Show/hide product cards based on filter
+                    productCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'block';
+                            // Add animation
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            // Hide after animation
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+            
+            // Load More Products
+            const loadMoreButton = document.getElementById('load-more');
+            
+            if (loadMoreButton) {
+                loadMoreButton.addEventListener('click', function() {
+                    // Simulate loading more products
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Loading...';
+                    
+                    setTimeout(() => {
+                        // Reset button text
+                        this.innerHTML = 'No More Products';
+                        this.disabled = true;
+                        this.classList.add('opacity-50', 'cursor-not-allowed');
+                    }, 1500);
+                });
+            }
+            
+            // FAQ Accordion
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const answer = document.getElementById(targetId);
+                    const icon = this.querySelector('i');
+                    
+                    // Toggle answer visibility
+                    answer.classList.toggle('hidden');
+                    
+                    // Toggle icon rotation
+                    if (answer.classList.contains('hidden')) {
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+            
+            // Scroll animation for elements
+            function animateOnScroll() {
+                const animatedElements = document.querySelectorAll('.animate-on-scroll');
+                
+                animatedElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.2;
+                    
+                    if (elementPosition < screenPosition) {
+                        element.classList.add('animate-fadeInUp');
+                    }
+                });
+            }
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Initialize animations
+            animateOnScroll();
+        });
+    </script>
+</body>
+</html>

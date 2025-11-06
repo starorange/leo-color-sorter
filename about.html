@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 | OptiSort - 专业色选设备制造商</title>
+    <meta name="description" content="OptiSort是一家专注于研发和生产高精度色选设备的科技企业，致力于为全球客户提供智能化的分选解决方案。">
+    <meta name="keywords" content="OptiSort, 色选设备, 智能分选, 光学分选, 科技企业, 公司简介">
+    <meta name="author" content="OptiSort Technology">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com" rel="preconnect"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="preconnect">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js" rel="preconnect"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" rel="preconnect">
+    
+    <!-- Tailwind Configuration -->
+    <script src="js/tailwind-config.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="font-sans text-dark bg-white antialiased">
+    <!-- Navigation -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-2" title="返回首页">
+                    <img src="img/1/SKA_logo.webp" alt="SKA Coffee Color Sorting Equipment" class="h-10 w-auto">
+                    <span class="text-2xl font-bold text-primary">SKA</span>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-10">
+                    <a href="index.html" class="text-primary font-medium hover:text-accent transition-colors" title="返回首页">首页</a>
+                    <!-- 产品中心下拉菜单 -->
+                    <div class="relative group">
+                        <button class="text-primary font-medium hover:text-accent transition-colors flex items-center" title="查看产品中心">
+                            产品中心
+                            <i class="fas fa-chevron-down ml-1 text-xs transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            <div class="py-2">
+                                <a href="products.html" class="block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors" title="咖啡豆色选机">咖啡豆色选机</a>
+                                <a href="products.html" class="block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors" title="咖啡分级设备">咖啡分级设备</a>
+                                <a href="products.html" class="block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors" title="咖啡加工生产线">咖啡加工生产线</a>
+                                <a href="products.html" class="block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors" title="咖啡质量检测设备">咖啡质量检测设备</a>
+                                <a href="products.html" class="block px-4 py-3 text-gray-700 hover:bg-primary hover:text-white transition-colors" title="定制解决方案">定制解决方案</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="cases.html" class="text-primary font-medium hover:text-accent transition-colors" title="查看成功案例">成功案例</a>
+                    <a href="news.html" class="text-primary font-medium hover:text-accent transition-colors" title="查看新闻动态">新闻动态</a>
+                    <a href="about.html" class="text-primary font-medium hover:text-accent transition-colors" title="了解我们">关于我们</a>
+                    <a href="contact.html" class="text-white bg-accent hover:bg-accent/90 px-5 py-2 rounded-lg transition-colors font-medium" title="联系我们">联系我们</a>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-primary focus:outline-none" title="Open/Close Mobile Menu" aria-label="Open/Close Mobile Menu">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="index.html" class="block py-2 text-primary hover:text-accent transition-colors" title="返回首页">首页</a>
+                <!-- 产品中心下拉菜单 -->
+                <div class="relative">
+                    <button id="mobile-products-toggle" class="w-full text-left py-2 text-primary hover:text-accent transition-colors flex items-center justify-between" title="查看产品中心">
+                        产品中心
+                        <i id="mobile-products-icon" class="fas fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div id="mobile-products-menu" class="hidden pl-6 py-2 space-y-2">
+                        <a href="products.html" class="block py-2 text-gray-700 hover:text-primary transition-colors" title="咖啡豆色选机">咖啡豆色选机</a>
+                        <a href="products.html" class="block py-2 text-gray-700 hover:text-primary transition-colors" title="咖啡分级设备">咖啡分级设备</a>
+                        <a href="products.html" class="block py-2 text-gray-700 hover:text-primary transition-colors" title="咖啡加工生产线">咖啡加工生产线</a>
+                        <a href="products.html" class="block py-2 text-gray-700 hover:text-primary transition-colors" title="咖啡质量检测设备">咖啡质量检测设备</a>
+                        <a href="products.html" class="block py-2 text-gray-700 hover:text-primary transition-colors" title="定制解决方案">定制解决方案</a>
+                    </div>
+                </div>
+                <a href="cases.html" class="block py-2 text-primary hover:text-accent transition-colors" title="查看成功案例">成功案例</a>
+                <a href="news.html" class="block py-2 text-primary hover:text-accent transition-colors" title="查看新闻动态">新闻动态</a>
+                <a href="about.html" class="block py-2 text-primary hover:text-accent transition-colors" title="了解我们">关于我们</a>
+                <a href="contact.html" class="block py-2 text-center text-white bg-accent hover:bg-accent/90 rounded-lg transition-colors" title="联系我们">联系我们</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 bg-gradient-to-r from-primary to-secondary overflow-hidden">
+        <div class="absolute inset-0" style="background-image: url('img/2/1.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0.15;"></div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <nav class="text-white/70 mb-4" aria-label="Breadcrumb">
+                    <ol class="flex space-x-2">
+                        <li><a href="index.html" class="hover:text-white transition-colors" title="返回首页">首页</a></li>
+                        <li><span class="mx-2">/</span></li>
+                        <li><span class="text-white font-medium">关于我们</span></li>
+                    </ol>
+                </nav>
+                <h1 class="text-[clamp(1.8rem,3.5vw,2.8rem)] font-display font-bold text-white leading-tight text-shadow-lg mb-6">
+                    关于我们
+                </h1>
+                <p class="text-white/90 text-lg max-w-2xl">
+                    专业从事咖啡色选设备研发、生产与销售的高新技术企业，致力于为全球客户提供高效、智能的色选解决方案。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Introduction Section -->
+    <section id="company-intro" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6 reveal">
+                        公司简介
+                    </h2>
+                    <div class="space-y-4 text-gray-600 reveal" style="animation-delay: 0.2s">
+                        <p>
+                            OptiSort是一家专注于研发和生产高精度色选设备的科技企业，成立于2010年。我们致力于为全球客户提供智能化的分选解决方案，帮助客户提高产品质量和生产效率。
+                        </p>
+                        <p>
+                            公司总部位于中国科技创新中心深圳，拥有现代化的生产基地和研发中心。我们的产品广泛应用于食品、农产品、回收材料等多个领域，远销全球50多个国家和地区。
+                        </p>
+                        <p>
+                            凭借领先的技术实力和优质的产品服务，OptiSort已成为色选设备行业的领军企业，为客户提供从设备研发、生产制造到售后服务的全方位解决方案。
+                        </p>
+                    </div>
+                    <div class="mt-8 grid grid-cols-2 gap-6 reveal" style="animation-delay: 0.4s">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-2">50+</div>
+                            <div class="text-gray-600">服务国家和地区</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-2">10万+</div>
+                            <div class="text-gray-600">设备安装量</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <img src="img/2/1.jpg" alt="OptiSort公司大楼" class="rounded-lg shadow-lg w-full h-auto reveal">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-20 bg-neutral">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6 reveal">
+                    核心团队
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto reveal" style="animation-delay: 0.2s">
+                    我们拥有一支由行业专家和技术精英组成的专业团队，致力于为客户提供最优质的产品和服务
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Team Member 1 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 reveal" style="animation-delay: 0.1s">
+                    <div class="p-6 text-center">
+                        <div class="w-32 h-32 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-4xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-primary mb-1">张明</h3>
+                        <p class="text-gray-600 mb-3">创始人 & CEO</p>
+                        <p class="text-gray-500 text-sm">拥有20年色选设备研发经验，光学技术专家</p>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 reveal" style="animation-delay: 0.2s">
+                    <div class="p-6 text-center">
+                        <div class="w-32 h-32 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-4xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-primary mb-1">李华</h3>
+                        <p class="text-gray-600 mb-3">技术总监</p>
+                        <p class="text-gray-500 text-sm">人工智能与机器视觉领域专家，负责核心技术研发</p>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 reveal" style="animation-delay: 0.3s">
+                    <div class="p-6 text-center">
+                        <div class="w-32 h-32 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-4xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-primary mb-1">王强</h3>
+                        <p class="text-gray-600 mb-3">生产总监</p>
+                        <p class="text-gray-500 text-sm">精密制造专家，负责生产流程优化与质量控制</p>
+                    </div>
+                </div>
+                
+                <!-- Team Member 4 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 reveal" style="animation-delay: 0.4s">
+                    <div class="p-6 text-center">
+                        <div class="w-32 h-32 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-4xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-primary mb-1">赵丽</h3>
+                        <p class="text-gray-600 mb-3">市场总监</p>
+                        <p class="text-gray-500 text-sm">国际市场拓展专家，负责全球业务发展与客户关系</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6 reveal">
+                    发展历程
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto reveal" style="animation-delay: 0.2s">
+                    从初创企业到行业领军，我们始终坚持技术创新与品质至上
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Timeline -->
+                <div class="relative">
+                    <!-- Timeline line -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-primary/20"></div>
+                    
+                    <!-- Timeline Item 1 -->
+                    <div class="relative flex items-center mb-10 reveal" style="animation-delay: 0.1s">
+                        <div class="w-full md:w-5/12 text-right pr-8">
+                            <h3 class="text-xl font-semibold text-primary">公司成立</h3>
+                            <p class="text-gray-600">在深圳成立，开始色选设备的研发工作</p>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+                        <div class="w-full md:w-5/12 pl-8 md:ml-auto">
+                            <div class="bg-primary text-white px-4 py-2 rounded-lg inline-block">2010</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Item 2 -->
+                    <div class="relative flex items-center mb-10 reveal" style="animation-delay: 0.2s">
+                        <div class="w-full md:w-5/12 text-right pr-8 md:ml-auto">
+                            <div class="bg-primary text-white px-4 py-2 rounded-lg inline-block">2012</div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+                        <div class="w-full md:w-5/12 pl-8">
+                            <h3 class="text-xl font-semibold text-primary">首款产品发布</h3>
+                            <p class="text-gray-600">推出第一代智能色选设备，获得市场认可</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Item 3 -->
+                    <div class="relative flex items-center mb-10 reveal" style="animation-delay: 0.3s">
+                        <div class="w-full md:w-5/12 text-right pr-8">
+                            <h3 class="text-xl font-semibold text-primary">国际市场拓展</h3>
+                            <p class="text-gray-600">产品开始出口海外市场，建立国际销售网络</p>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+                        <div class="w-full md:w-5/12 pl-8 md:ml-auto">
+                            <div class="bg-primary text-white px-4 py-2 rounded-lg inline-block">2015</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Item 4 -->
+                    <div class="relative flex items-center mb-10 reveal" style="animation-delay: 0.4s">
+                        <div class="w-full md:w-5/12 text-right pr-8 md:ml-auto">
+                            <div class="bg-primary text-white px-4 py-2 rounded-lg inline-block">2018</div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+                        <div class="w-full md:w-5/12 pl-8">
+                            <h3 class="text-xl font-semibold text-primary">技术突破</h3>
+                            <p class="text-gray-600">AI视觉识别技术取得重大突破，色选精度达到99.9%</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Item 5 -->
+                    <div class="relative flex items-center mb-10 reveal" style="animation-delay: 0.5s">
+                        <div class="w-full md:w-5/12 text-right pr-8">
+                            <h3 class="text-xl font-semibold text-primary">全球布局</h3>
+                            <p class="text-gray-600">在全球50多个国家和地区建立销售和服务网络</p>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+                        <div class="w-full md:w-5/12 pl-8 md:ml-auto">
+                            <div class="bg-primary text-white px-4 py-2 rounded-lg inline-block">2020</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Item 6 -->
+                    <div class="relative flex items-center reveal" style="animation-delay: 0.6s">
+                        <div class="w-full md:w-5/12 text-right pr-8 md:ml-auto">
+                            <div class="bg-primary text-white px-4 py-2 rounded-lg inline-block">现在</div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+                        <div class="w-full md:w-5/12 pl-8">
+                            <h3 class="text-xl font-semibold text-primary">行业领军</h3>
+                            <p class="text-gray-600">成为全球色选设备行业的领军企业，持续创新</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Culture Section -->
+    <section id="culture" class="py-20 bg-neutral">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6 reveal">
+                    企业文化
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto reveal" style="animation-delay: 0.2s">
+                    我们的企业价值观和经营理念，指引着我们不断前进
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Culture Item 1 -->
+                <div class="text-center reveal" style="animation-delay: 0.1s">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-lightbulb text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-3">创新</h3>
+                    <p class="text-gray-600">持续技术创新，引领行业发展，为客户提供更优质的解决方案</p>
+                </div>
+                
+                <!-- Culture Item 2 -->
+                <div class="text-center reveal" style="animation-delay: 0.2s">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-award text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-3">品质</h3>
+                    <p class="text-gray-600">严格的质量控制体系，确保每一台设备都达到最高标准</p>
+                </div>
+                
+                <!-- Culture Item 3 -->
+                <div class="text-center reveal" style="animation-delay: 0.3s">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-handshake text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-3">诚信</h3>
+                    <p class="text-gray-600">以诚待人，信守承诺，建立长期稳定的合作关系</p>
+                </div>
+                
+                <!-- Culture Item 4 -->
+                <div class="text-center reveal" style="animation-delay: 0.4s">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-users text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-3">共赢</h3>
+                    <p class="text-gray-600">与客户、员工、合作伙伴共同成长，实现多方共赢</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 bg-white rounded-lg shadow-lg p-8 reveal" style="animation-delay: 0.5s">
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold text-primary mb-6">企业愿景</h3>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        成为全球领先的智能分选解决方案提供商，通过技术创新推动行业进步，为客户创造更大价值。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">联系我们</h2>
+                <p class="text-xl mb-8 max-w-3xl mx-auto">
+                    如果您对我们的产品或服务有任何疑问，欢迎随时与我们联系，我们将竭诚为您服务
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="contact.html" class="bg-white text-primary hover:bg-gray-100 font-semibold py-3 px-8 rounded-lg transition-all hover:shadow-lg hover:-translate-y-1 text-center">
+                        联系我们
+                    </a>
+                    <a href="products.html" class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary font-semibold py-3 px-8 rounded-lg transition-all hover:shadow-lg hover:-translate-y-1 text-center">
+                        查看产品
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="h-10 w-10 bg-accent rounded-lg flex items-center justify-center">
+                            <i class="fas fa-filter text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold">OptiSort</span>
+                    </div>
+                    <p class="text-gray-400">
+                        专注于高精度色选技术，为客户提供智能化分选解决方案
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition-colors">产品中心</a></li>
+                        <li><a href="cases.html" class="text-gray-400 hover:text-white transition-colors">成功案例</a></li>
+                        <li><a href="news.html" class="text-gray-400 hover:text-white transition-colors">新闻动态</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">支持</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">关于我们</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors">联系我们</a></li>
+                        <li><a href="privacy-policy.html" class="text-gray-400 hover:text-white transition-colors">隐私政策</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">联系信息</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>深圳市南山区科技园</li>
+                        <li><i class="fas fa-phone mr-2"></i>+86 755-8888-8888</li>
+                        <li><i class="fas fa-envelope mr-2"></i>info@optisort.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 OptiSort. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    
+    <!-- Reveal Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            function reveal() {
+                for (let i = 0; i < reveals.length; i++) {
+                    const windowHeight = window.innerHeight;
+                    const elementTop = reveals[i].getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveals[i].classList.add('active');
+                    }
+                }
+            }
+            
+            window.addEventListener('scroll', reveal);
+            reveal(); // Initial check
+        });
+    </script>
+</body>
+</html>
