@@ -110,6 +110,41 @@ body {
     color: #F97316;
 }
 
+/* 移动端导航栏样式修复 */
+@media (max-width: 767px) {
+    /* 修复Logo在移动端的尺寸 */
+    #navbar img.h-40 {
+        height: 4.5rem !important; /* 72px，比原来的3rem更大 */
+        max-height: 4.5rem !important;
+    }
+    
+    /* 确保导航栏容器在移动端正确布局 */
+    #navbar .container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    
+    /* 确保移动端菜单按钮不超出屏幕 */
+    #mobile-menu-button {
+        margin-right: 0 !important;
+        padding: 0.5rem !important;
+        flex-shrink: 0 !important;
+    }
+    
+    /* 确保导航栏flex容器在移动端正确分配空间 */
+    #navbar .flex.justify-between.items-center.h-20 {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    
+    /* Logo链接容器在移动端的样式 */
+    #navbar a.flex.items-center.space-x-2 {
+        flex-shrink: 1 !important;
+        min-width: 0 !important;
+        margin-right: auto !important;
+    }
+}
+
 /* ===================================
    按钮样式
    =================================== */
@@ -277,9 +312,168 @@ body {
 /* ===================================
    标签页样式
    =================================== */
+.tab-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    min-width: 120px;
+}
+
 .tab-button.active {
     background-color: rgba(59, 130, 246, 0.1);
     color: #3b82f6;
+}
+
+/* 移动端产品分类标签样式 - 两横行显示 */
+@media (max-width: 640px) {
+    .tab-button {
+        min-width: calc(50% - 0.5rem);
+        width: calc(50% - 0.5rem);
+        flex: 0 0 calc(50% - 0.5rem);
+        margin-bottom: 0.5rem;
+    }
+    
+    .sticky.top-24.z-30.bg-white.border-b.border-gray-200.shadow-sm .container .flex {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        justify-content: space-between;
+        padding: 0.5rem 1rem;
+    }
+    
+    .sticky.top-24.z-30.bg-white.border-b.border-gray-200.shadow-sm .container .flex > :not(:last-child) {
+        margin-right: 0;
+    }
+    
+    /* 备用选择器 */
+    .flex.space-x-2.sm\:space-x-4.py-2.px-4.sm\:px-6.lg\:px-8 {
+        flex-wrap: wrap !important;
+        overflow-x: visible !important;
+        justify-content: space-between !important;
+        padding: 0.5rem 1rem !important;
+    }
+    
+    .flex.space-x-2.sm\:space-x-4.py-2.px-4.sm\:px-6.lg\:px-8 > :not(:last-child) {
+        margin-right: 0 !important;
+    }
+    
+    /* 按钮样式调整 */
+    .btn-primary {
+        padding: 0.75rem 1rem !important;
+        font-size: 0.875rem !important;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.4;
+        min-height: auto;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        hyphens: auto;
+    }
+    
+    /* 确保按钮容器不会超宽 */
+    .inline-flex.items-center.justify-center {
+        flex-wrap: wrap;
+        max-width: 100%;
+    }
+    
+    /* 产品描述文本样式调整 */
+    .text-gray-600 {
+        font-size: 0.875rem !important;
+        line-height: 1.5 !important;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        hyphens: auto;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    
+    /* 确保所有文本容器不会超宽 */
+    .space-y-6 > * {
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+    }
+    
+    /* 针对span和p元素的特定样式 */
+    span, p {
+        max-width: 100% !important;
+        overflow-wrap: break-word !important;
+        word-wrap: break-word !important;
+        box-sizing: border-box !important;
+        hyphens: auto !important;
+    }
+    
+    /* 确保所有容器内的文本都不会超宽 */
+    * {
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+    }
+    
+    /* 特别针对列表项的样式 */
+    .space-y-3 li {
+        max-width: 100% !important;
+        overflow-wrap: break-word !important;
+        word-wrap: break-word !important;
+        box-sizing: border-box !important;
+    }
+    
+    /* 确保整个内容区域不会超宽 */
+    .lg\:col-span-4 {
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+    
+    /* 确保所有容器都有正确的宽度限制 */
+    .container {
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    
+    /* 针对flex布局中的列表项 */
+    .flex.items-start li {
+        max-width: 100% !important;
+        overflow-wrap: break-word !important;
+        word-wrap: break-word !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        align-items: flex-start !important;
+    }
+    
+    /* 确保图标和文本正确对齐 */
+    .flex.items-start i {
+        flex-shrink: 0 !important;
+    }
+    
+    /* 列表项内的span元素 */
+    .flex.items-start li span {
+        max-width: calc(100% - 2rem) !important;
+        overflow-wrap: break-word !important;
+        word-wrap: break-word !important;
+        box-sizing: border-box !important;
+        hyphens: auto !important;
+        flex: 1 !important;
+    }
+    
+    /* 针对所有文本元素的全局样式 */
+    * {
+        overflow-wrap: break-word !important;
+        word-wrap: break-word !important;
+        box-sizing: border-box !important;
+    }
+    
+    /* 针对特定文本元素的样式 */
+    p, span, div, h1, h2, h3, h4, h5, h6 {
+        max-width: 100% !important;
+        overflow-wrap: break-word !important;
+        word-wrap: break-word !important;
+        box-sizing: border-box !important;
+    }
 }
 
 .tab-content {
